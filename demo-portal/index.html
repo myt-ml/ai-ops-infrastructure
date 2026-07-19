@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Demo Portal | Mo Yusif</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                <span>AI Demos</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="active">Demos</a>
+                <a href="chat.html">Chat</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="sun-icon">☀️</span>
+                <span class="moon-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>AI Workflow Demos</h1>
+            <p>Experience the power of AI automation. Try our interactive demos and see how AI can transform your
+                business processes.</p>
+        </div>
+    </header>
+
+    <!-- Demos Grid -->
+    <main class="demos-section">
+        <div class="container">
+            <h2 class="section-title">Available Demos</h2>
+            <div class="demos-grid">
+
+                <!-- Demo Card 1: Knowledge Agent -->
+                <div class="demo-card" data-demo="knowledge-agent">
+                    <div class="card-icon">🧠</div>
+                    <h3>Knowledge Agent</h3>
+                    <p>Ask questions about documents and get AI-powered answers with source citations.</p>
+                    <div class="card-tags">
+                        <span class="tag">RAG</span>
+                        <span class="tag">Documents</span>
+                    </div>
+                    <a href="chat.html?demo=knowledge-agent" class="card-btn">Try Demo →</a>
+                </div>
+
+                <!-- Demo Card 2: RAG Assistant -->
+                <div class="demo-card" data-demo="rag">
+                    <div class="card-icon">📚</div>
+                    <h3>RAG Assistant</h3>
+                    <p>Retrieval-Augmented Generation - search through documents and get accurate answers with sources.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">Search</span>
+                        <span class="tag">Documents</span>
+                    </div>
+                    <a href="chat.html?demo=rag" class="card-btn">Try Demo →</a>
+                </div>
+
+                <!-- Demo Card 3: Fluid Products -->
+                <div class="demo-card" data-demo="fluid">
+                    <div class="card-icon">🛒</div>
+                    <h3>Product Catalog</h3>
+                    <p>AI-powered product search over 1000+ items. Find products by description, price, or features.</p>
+                    <div class="card-tags">
+                        <span class="tag">E-commerce</span>
+                        <span class="tag">Search</span>
+                    </div>
+                    <a href="chat.html?demo=fluid" class="card-btn">Try Demo →</a>
+                </div>
+
+                <!-- Demo Card 4: Custom Workflow -->
+                <div class="demo-card" data-demo="custom">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Custom Workflow</h3>
+                    <p>Have a specific use case? Let's discuss how AI can help your business.</p>
+                    <div class="card-tags">
+                        <span class="tag">Custom</span>
+                        <span class="tag">Consultation</span>
+                    </div>
+                    <a href="#contact" class="card-btn">Contact Me →</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="contact-text">Interested in implementing AI workflows for your business?</p>
+            <a href="mailto:hello@mohamedaltahan.com" class="contact-btn">📧 hello@mohamedaltahan.com</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Mo Yusif. AI Automation & Workflow Solutions.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

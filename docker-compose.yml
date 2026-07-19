@@ -1,0 +1,55 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: aiops-postgres
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./volumes/postgres:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: aiops-n8n
+    restart: unless-stopped
+    ports:
+      - "${N8N_PORT}:5678"
+    environment:
+      - N8N_HOST=0.0.0.0
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      - WEBHOOK_URL=http://localhost:${N8N_PORT}/
+      - GENERIC_TIMEZONE=${TIMEZONE}
+      # Security: Encryption Key from .env
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+    volumes:
+      - ./volumes/n8n:/home/node/.n8n
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  flowise:
+    image: flowiseai/flowise
+    container_name: aiops-flowise
+    restart: unless-stopped
+    ports:
+      - "${FLOWISE_PORT}:3000"
+    env_file: .env
+    environment:
+      - PORT=3000
+      - DATABASE_PATH=/root/.flowise
+      - APIKEY_PATH=/root/.flowise
+      - SECRET_KEY=${FLOWISE_PASSWORD}
+      - LOG_LEVEL=info
+    volumes:
+      - ./volumes/flowise:/root/.flowise
+    depends_on:
+      postgres:
+        condition: service_healthy
